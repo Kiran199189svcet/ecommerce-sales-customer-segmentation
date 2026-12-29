@@ -1,0 +1,21 @@
+customer_id,customer_name,city,signup_date
+C001,Aarav Sharma,Bengaluru,2024-01-12
+C002,Diya Reddy,Hyderabad,2024-02-05
+C003,Arjun Kumar,Chennai,2024-02-18
+C004,Ananya Rao,Pune,2024-03-03
+C005,Ishaan Patel,Mumbai,2024-03-22
+C006,Meera Nair,Kochi,2024-04-09
+C007,Vivaan Singh,Delhi,2024-04-21
+C008,Saanvi Das,Kolkata,2024-05-14
+C009,Aditya Verma,Jaipur,2024-06-02
+C010,Kiara Joshi,Ahmedabad,2024-06-19
+C011,Reyansh Gupta,Bengaluru,2024-07-07
+C012,Aadhya Iyer,Hyderabad,2024-07-26
+C013,Kabir Khan,Chennai,2024-08-11
+C014,Myra Shah,Mumbai,2024-09-01
+C015,Atharv Menon,Kochi,2024-09-17
+C016,Navya Chawla,Pune,2024-10-04
+C017,Rohan Bose,Kolkata,2024-10-28
+C018,Ira Kulkarni,Delhi,2024-11-13
+C019,Dev Malhotra,Jaipur,2024-12-02
+C020,Tara Ramesh,Ahmedabad,2024-12-20
