@@ -1,17 +1,19 @@
--- Create this calculated column in order_items:
-Line Revenue = order_items[quantity] * order_items[unit_price]
+-- Calculated column in order_items
+-- Includes the discount supplied in the dataset.
+Line Revenue =
+order_items[quantity] * order_items[unit_price] * (1 - order_items[discount])
 
--- Measures (assuming relationships described in README)
+-- Measures (relationships described in README)
 Total Revenue =
 CALCULATE(
     SUM(order_items[Line Revenue]),
-    orders[order_status] = "Delivered"
+    orders[status] = "Delivered"
 )
 
 Total Orders =
 CALCULATE(
     DISTINCTCOUNT(orders[order_id]),
-    orders[order_status] = "Delivered"
+    orders[status] = "Delivered"
 )
 
 Average Order Value =
@@ -20,8 +22,16 @@ DIVIDE([Total Revenue], [Total Orders])
 Customers =
 DISTINCTCOUNT(orders[customer_id])
 
+-- Optional month-over-month measures.
+-- First create a Date table and relate Date[Date] to orders[order_date].
 Revenue Previous Month =
-CALCULATE([Total Revenue], DATEADD('Date'[Date], -1, MONTH))
+CALCULATE(
+    [Total Revenue],
+    DATEADD('Date'[Date], -1, MONTH)
+)
 
 Revenue MoM % =
-DIVIDE([Total Revenue] - [Revenue Previous Month], [Revenue Previous Month])
+DIVIDE(
+    [Total Revenue] - [Revenue Previous Month],
+    [Revenue Previous Month]
+)
