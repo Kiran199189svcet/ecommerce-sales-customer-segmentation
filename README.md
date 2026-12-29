@@ -42,7 +42,7 @@ Import the four CSV files. Create relationships:
 
 Create a calculated column in `order_items`:
 ```DAX
-Line Revenue = order_items[quantity] * order_items[unit_price]
+Line Revenue = order_items[quantity] * order_items[unit_price] * (1 - order_items[discount])
 ```
 Suggested measures are in `power_bi/measures.dax`.
 
