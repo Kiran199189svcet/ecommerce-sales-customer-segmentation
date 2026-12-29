@@ -15,7 +15,7 @@ sales = (orders.query("order_status == 'Delivered'")
          .merge(items, on="order_id")
          .merge(products[["product_id", "product_name", "category"]], on="product_id")
          .merge(customers[["customer_id", "city"]], on="customer_id"))
-sales["line_revenue"] = sales["quantity"] * sales["unit_price"]
+sales["line_revenue"] = sales["quantity"] * sales["unit_price"] * (1 - sales["discount"])
 
 monthly = (sales.assign(month=sales["order_date"].dt.to_period("M").astype(str))
            .groupby("month", as_index=False)["line_revenue"].sum()
