@@ -1,0 +1,63 @@
+# E-Commerce Sales & Customer Segmentation Analysis
+
+A portfolio project demonstrating SQL, Python (Pandas), and Power BI analysis using a **synthetic, reproducible e-commerce dataset**.
+
+> **Data note:** The CSV files in `data/` are synthetic and were generated for learning and portfolio demonstration. They do not represent a real company or actual customer transactions.
+
+## Business questions
+1. What are total sales, order count, and average order value?
+2. Which product categories and cities contribute most to revenue?
+3. How do sales change month over month?
+4. Which customers are high-value, loyal, or at risk based on RFM analysis?
+
+## Tools
+- SQL (joins, aggregations, CTEs, window functions)
+- Python (Pandas, NumPy, Matplotlib)
+- Power BI (recommended dashboard build; DAX measures below)
+
+## Repository structure
+```text
+data/       Synthetic customers, products, orders, and order items
+sql/        SQL schema and business analysis queries
+src/        Python data preparation and RFM analysis
+power_bi/   Suggested data model and DAX measures
+```
+
+## How to run the Python analysis
+```bash
+pip install -r requirements.txt
+python src/analyze_sales.py
+```
+The script writes `outputs/monthly_sales.csv` and `outputs/customer_rfm.csv`.
+
+## SQL workflow
+Run `sql/schema.sql` first in SQLite, then run the queries in `sql/analysis_queries.sql`.
+The SQL uses SQLite-compatible syntax.
+
+## Power BI dashboard guide
+Import the four CSV files. Create relationships:
+- `customers[customer_id]` 1:* `orders[customer_id]`
+- `orders[order_id]` 1:* `order_items[order_id]`
+- `products[product_id]` 1:* `order_items[product_id]`
+
+Create a calculated column in `order_items`:
+```DAX
+Line Revenue = order_items[quantity] * order_items[unit_price]
+```
+Suggested measures are in `power_bi/measures.dax`.
+
+Suggested visuals:
+- KPI cards: Total Revenue, Total Orders, Average Order Value
+- Line chart: Monthly Revenue
+- Bar chart: Revenue by Category
+- Bar chart: Revenue by City
+- Table: Customer RFM segments
+- Slicers: Date, City, Category, Order Status
+
+## Important assumptions
+- Revenue is calculated from order items for orders with status `Delivered`.
+- RFM uses the latest order date in the dataset as the analysis reference date.
+- The RFM thresholds are percentile-based and intended for demonstration.
+
+## Portfolio integrity
+This project is created as a learning/portfolio exercise with synthetic data. Update the analysis, validate the results, and add your own Power BI screenshots before presenting it as completed work.
