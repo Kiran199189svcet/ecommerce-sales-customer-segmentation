@@ -15,7 +15,7 @@ CREATE TABLE orders (
   order_id TEXT PRIMARY KEY,
   customer_id TEXT,
   order_date TEXT,
-  order_status TEXT,
+  status TEXT,
   FOREIGN KEY(customer_id) REFERENCES customers(customer_id)
 );
 CREATE TABLE order_items (
