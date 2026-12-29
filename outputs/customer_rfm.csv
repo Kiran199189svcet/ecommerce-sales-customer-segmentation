@@ -1,0 +1,21 @@
+customer_id,recency_days,frequency,monetary,segment
+C001,128,2,3393.0,Regular Customers
+C002,34,5,21091.9,Loyal Customers
+C003,162,5,14757.7,Loyal Customers
+C004,24,9,23883.3,Loyal Customers
+C005,16,2,8150.75,High Value Customers
+C006,268,2,6621.6,Regular Customers
+C007,47,2,13526.6,High Value Customers
+C008,76,4,24362.05,High Value Customers
+C009,97,8,35949.65,Loyal Customers
+C010,192,2,9478.3,High Value Customers
+C011,86,4,25085.85,High Value Customers
+C012,15,9,35435.05,Loyal Customers
+C013,9,7,28758.35,Loyal Customers
+C014,108,7,22155.35,Loyal Customers
+C015,77,5,19053.55,Loyal Customers
+C016,265,1,2694.0,Regular Customers
+C017,151,2,4843.7,Regular Customers
+C018,20,4,14867.6,High Value Customers
+C019,35,9,27296.8,Loyal Customers
+C020,9,3,25631.7,High Value Customers
