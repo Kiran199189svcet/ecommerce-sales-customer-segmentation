@@ -63,7 +63,9 @@ Suggested visuals:
 This project is created as a learning/portfolio exercise with synthetic data. Update the analysis, validate the results, and add your own Power BI screenshots before presenting it as completed work.
 
 
-## Interactive dashboard (Streamlit)
+## Live interactive dashboard (Streamlit)
+
+**[Open the live E-Commerce Sales & Customer Analytics dashboard](https://ecommerce-sales-customer-segmentation-3jdgicbrkazpprwesqxpvt.streamlit.app/)**
 
 A ready-to-run interactive dashboard is included in `app.py`. It provides filters for city, category, order status and date, plus sales KPIs, monthly trend, category/city/product performance, order-status mix and a customer sales table.
 
