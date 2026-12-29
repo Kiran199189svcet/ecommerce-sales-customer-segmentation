@@ -61,3 +61,16 @@ Suggested visuals:
 
 ## Portfolio integrity
 This project is created as a learning/portfolio exercise with synthetic data. Update the analysis, validate the results, and add your own Power BI screenshots before presenting it as completed work.
+
+
+## Interactive dashboard (Streamlit)
+
+A ready-to-run interactive dashboard is included in `app.py`. It provides filters for city, category, order status and date, plus sales KPIs, monthly trend, category/city/product performance, order-status mix and a customer sales table.
+
+### Run locally
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The dashboard reads the CSV files in `data/`. All records are synthetic and intended for portfolio demonstration. Net sales are calculated from line items after discount; sales performance charts and KPIs use Delivered orders only.
